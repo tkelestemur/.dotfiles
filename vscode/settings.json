@@ -9,6 +9,11 @@
     "**/.vscode": true,
     "**/*.ipynb_checkpoints": true,
     "**/*.pyc": true,
+    "**/.venv": true,
+    "**/.ruff_cache": true,
+    "**/.DS_Store": true,
+    "**/.mypy_cache": true,
+    "**/.pytest_cache": true
   },
   "explorer.confirmDragAndDrop": false,
   "git.openRepositoryInParentFolders": "never",
@@ -32,7 +37,7 @@
   "chat.viewSessions.orientation": "stacked",
   "workbench.colorTheme": "Dark Modern",
   "extensions.supportAgentsWindow": {
-    "monokai.theme-monokai-pro-vscode": true,
+    "monokai.theme-monokai-pro-vscode": true
   },
-  "window.customTitleBarVisibility": "never",
+  "window.customTitleBarVisibility": "never"
 }

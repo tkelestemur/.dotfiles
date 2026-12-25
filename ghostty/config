@@ -1,7 +1,7 @@
 font-size = 16
 background-opacity = 0.8
 background-blur = 20
-shell-integration-features = no-cursor
+shell-integration-features = no-cursor,ssh-terminfo,ssh-env
 macos-titlebar-style = tabs
 window-save-state = always
 window-inherit-font-size = false

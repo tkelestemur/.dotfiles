@@ -1,20 +1,44 @@
+# Homebrew setup for non-login interactive shells (e.g., Linux desktop terminals)
+if [ -z "${HOMEBREW_PREFIX:-}" ]; then
+    if [ -x /opt/homebrew/bin/brew ]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -x /usr/local/bin/brew ]; then
+        eval "$(/usr/local/bin/brew shellenv)"
+    elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+        eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+    fi
+fi
 
 # Path to your Oh My Zsh installation.
-export ZSH=$HOME/.oh-my-zsh
+export ZSH="$HOME/.oh-my-zsh"
 
 ZSH_THEME="robbyrussell"
 
 plugins=(git)
 
-source $ZSH/oh-my-zsh.sh
+if [ -f "$ZSH/oh-my-zsh.sh" ]; then
+    source "$ZSH/oh-my-zsh.sh"
 
-# Keep robbyrussell's styling with a lowercase short hostname and home-relative path.
-PROMPT='%(?:%{$fg_bold[green]%}%1{➜%} :%{$fg_bold[red]%}%1{➜%} ) %{$fg[magenta]%}${(L)HOST%%.*}%{$reset_color%} %{$fg[cyan]%}%~%{$reset_color%}'
-PROMPT+=' $(git_prompt_info)'
+    # Keep robbyrussell's styling with a lowercase short hostname and home-relative path.
+    PROMPT='%(?:%{$fg_bold[green]%}%1{➜%} :%{$fg_bold[red]%}%1{➜%} ) %{$fg[magenta]%}${(L)HOST%%.*}%{$reset_color%} %{$fg[cyan]%}%~%{$reset_color%}'
+    PROMPT+=' $(git_prompt_info)'
+fi
 
-# Google Cloud SDK
-if [ -f "$HOME/code/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/code/google-cloud-sdk/path.zsh.inc"; fi
-if [ -f "$HOME/code/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/code/google-cloud-sdk/completion.zsh.inc"; fi
+# Google Cloud SDK (Homebrew, manual install, or apt)
+for _gcloud_dir in \
+    "${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/google-cloud-sdk}" \
+    "/opt/homebrew/share/google-cloud-sdk" \
+    "/home/linuxbrew/.linuxbrew/share/google-cloud-sdk" \
+    "$HOME/code/google-cloud-sdk" \
+    "$HOME/google-cloud-sdk" \
+    "/usr/share/google-cloud-sdk"; do
+    if [ -n "$_gcloud_dir" ] && { [ -f "$_gcloud_dir/path.zsh.inc" ] || [ -f "$_gcloud_dir/completion.zsh.inc" ]; }; then
+        [ -f "$_gcloud_dir/path.zsh.inc" ] && . "$_gcloud_dir/path.zsh.inc"
+        [ -f "$_gcloud_dir/completion.zsh.inc" ] && . "$_gcloud_dir/completion.zsh.inc"
+        break
+    fi
+done
+unset _gcloud_dir
 export CLOUDSDK_PYTHON_SITEPACKAGES=1
 
 # NVM (Node Version Manager)
@@ -23,21 +47,27 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 # Local binaries (uv, claude, etc.)
-[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+if [ -f "$HOME/.local/bin/env" ]; then
+    . "$HOME/.local/bin/env"
+elif [ -d "$HOME/.local/bin" ]; then
+    case ":$PATH:" in
+        *":$HOME/.local/bin:"*) ;;
+        *) export PATH="$HOME/.local/bin:$PATH" ;;
+    esac
+fi
 
 # Local API credentials (ignored by git)
-if [ -f "$HOME/.dotfiles/.env" ]; then
+_dotfiles_dir="${${(%):-%x}:A:h:h}"
+if [ -f "$_dotfiles_dir/.env" ]; then
+    set -a
+    . "$_dotfiles_dir/.env"
+    set +a
+elif [ -f "$HOME/.dotfiles/.env" ]; then
     set -a
     . "$HOME/.dotfiles/.env"
     set +a
 fi
-
-# tab completions
-fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
-
-if [[ "$TERM_PROGRAM" == "ghostty" ]]; then
-    export TERM=xterm-256color
-fi
+unset _dotfiles_dir
 
 alias lg="lazygit"
 alias auth_gc="gcloud auth login --update-adc"

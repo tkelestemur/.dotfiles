@@ -1,46 +1,147 @@
 [
     {
         "key": "cmd+i",
-        "command": "composerMode.agent"
+        "command": "composerMode.agent",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+i",
+        "command": "composerMode.agent",
+        "when": "isLinux"
     },
     {
         "key": "cmd+1",
-        "command": "workbench.action.openEditorAtIndex1"
+        "command": "workbench.action.openEditorAtIndex1",
+        "when": "isMac"
     },
     {
         "key": "ctrl+1",
-        "command": "-workbench.action.openEditorAtIndex1"
+        "command": "-workbench.action.openEditorAtIndex1",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+1",
+        "command": "workbench.action.openEditorAtIndex1",
+        "when": "isLinux"
     },
     {
         "key": "cmd+2",
-        "command": "workbench.action.openEditorAtIndex2"
+        "command": "workbench.action.openEditorAtIndex2",
+        "when": "isMac"
     },
     {
         "key": "ctrl+2",
-        "command": "-workbench.action.openEditorAtIndex2"
+        "command": "-workbench.action.openEditorAtIndex2",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+2",
+        "command": "workbench.action.openEditorAtIndex2",
+        "when": "isLinux"
     },
     {
         "key": "cmd+3",
-        "command": "workbench.action.openEditorAtIndex3"
+        "command": "workbench.action.openEditorAtIndex3",
+        "when": "isMac"
     },
     {
         "key": "ctrl+3",
-        "command": "-workbench.action.openEditorAtIndex3"
+        "command": "-workbench.action.openEditorAtIndex3",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+3",
+        "command": "workbench.action.openEditorAtIndex3",
+        "when": "isLinux"
     },
     {
         "key": "cmd+4",
-        "command": "workbench.action.openEditorAtIndex4"
+        "command": "workbench.action.openEditorAtIndex4",
+        "when": "isMac"
     },
     {
         "key": "ctrl+4",
-        "command": "-workbench.action.openEditorAtIndex4"
+        "command": "-workbench.action.openEditorAtIndex4",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+4",
+        "command": "workbench.action.openEditorAtIndex4",
+        "when": "isLinux"
     },
     {
         "key": "cmd+5",
-        "command": "workbench.action.openEditorAtIndex5"
+        "command": "workbench.action.openEditorAtIndex5",
+        "when": "isMac"
     },
     {
         "key": "ctrl+5",
-        "command": "-workbench.action.openEditorAtIndex5"
+        "command": "-workbench.action.openEditorAtIndex5",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+5",
+        "command": "workbench.action.openEditorAtIndex5",
+        "when": "isLinux"
+    },
+    {
+        "key": "cmd+6",
+        "command": "workbench.action.openEditorAtIndex6",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+6",
+        "command": "-workbench.action.openEditorAtIndex6",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+6",
+        "command": "workbench.action.openEditorAtIndex6",
+        "when": "isLinux"
+    },
+    {
+        "key": "cmd+7",
+        "command": "workbench.action.openEditorAtIndex7",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+7",
+        "command": "-workbench.action.openEditorAtIndex7",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+7",
+        "command": "workbench.action.openEditorAtIndex7",
+        "when": "isLinux"
+    },
+    {
+        "key": "cmd+8",
+        "command": "workbench.action.openEditorAtIndex8",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+8",
+        "command": "-workbench.action.openEditorAtIndex8",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+8",
+        "command": "workbench.action.openEditorAtIndex8",
+        "when": "isLinux"
+    },
+    {
+        "key": "cmd+9",
+        "command": "workbench.action.openEditorAtIndex9",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+9",
+        "command": "-workbench.action.openEditorAtIndex9",
+        "when": "isMac"
+    },
+    {
+        "key": "ctrl+9",
+        "command": "workbench.action.openEditorAtIndex9",
+        "when": "isLinux"
     }
 ]

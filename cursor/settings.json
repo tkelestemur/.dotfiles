@@ -13,7 +13,7 @@
     "**/.ruff_cache": true,
     "**/.DS_Store": true,
     "**/.mypy_cache": true,
-    "**/.pytest_cache": true,
+    "**/.pytest_cache": true
   },
   "explorer.confirmDragAndDrop": false,
   "git.openRepositoryInParentFolders": "never",
@@ -38,5 +38,5 @@
   "workbench.agentsWindowButton.enabled": false,
   "workbench.layoutControl.enabled": false,
   "python.languageServer": "None",
-  "ty.diagnosticMode": "openFilesOnly",
+  "ty.diagnosticMode": "openFilesOnly"
 }
