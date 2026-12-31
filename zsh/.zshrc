@@ -70,7 +70,7 @@ fi
 unset _dotfiles_dir
 
 alias lg="lazygit"
-alias auth_gc="gcloud auth login --update-adc"
+alias auth_gc="gcloud auth login --update-adc --force --no-launch-browser"
 
 # Homebrew
 export HOMEBREW_NO_ENV_HINTS=1
